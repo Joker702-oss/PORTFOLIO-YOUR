@@ -1,0 +1,565 @@
+/* ═══════════════════════════════════════════════════════════
+   LUXURY QATLAM — chuqur qora + oltin urg'u
+   Elegant serif urg'usi, marmar/oltin gradientlar,
+   nafis yuqori-sinf animatsiyalar.
+   (theme-premium.css ustiga qo'shiladi)
+   ═══════════════════════════════════════════════════════════ */
+
+:root{
+  /* Oltin palitrasi */
+  --gold:        #d4af37;
+  --gold-soft:   #e8c46b;
+  --gold-deep:   #a8842a;
+  --champagne:   #f2d98d;
+  --bronze:      #b87333;
+  --copper:      #cd7f32;
+  --gold-rgb:    212, 175, 55;
+
+  /* Asosiy accentlarni oltinga surish */
+  --accent:      var(--gold);
+  --accent2:     var(--bronze);
+  --accent-rgb:  var(--gold-rgb);
+
+  /* Chuqurroq, iliqroq qora */
+  --bg:          #08060a;
+  --card:        #12100e;
+  --border:      rgba(212, 175, 55, 0.10);
+  --text:        #f5efe1;
+  --muted:       #9a8f7a;
+
+  /* Lyuks soyalar (iliq undertone) */
+  --lux-shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.55);
+  --lux-shadow-md: 0 18px 50px rgba(0, 0, 0, 0.65),
+                   inset 0 1px 0 rgba(212, 175, 55, 0.12);
+  --lux-shadow-lg: 0 36px 90px rgba(0, 0, 0, 0.75),
+                   inset 0 1px 0 rgba(212, 175, 55, 0.18);
+  --lux-glow:      0 0 0 1px rgba(212, 175, 55, 0.22),
+                   0 20px 60px rgba(212, 175, 55, 0.18);
+}
+
+/* ── FON: chuqur qora + iliq oltin nafas ── */
+body{
+  background:
+    radial-gradient(1400px 900px at 12% -8%,  rgba(212, 175, 55, 0.10), transparent 60%),
+    radial-gradient(1100px 800px at 108% 112%, rgba(184, 115, 51, 0.09), transparent 55%),
+    radial-gradient(900px  600px at 50% 50%,   rgba(242, 217, 141, 0.04), transparent 60%),
+    var(--bg) !important;
+}
+.blob{ opacity: 0.14; filter: blur(110px); }
+.b1{ background: var(--gold)   !important; }
+.b2{ background: var(--bronze) !important; }
+.b3{ background: var(--copper) !important; opacity: .10; }
+
+/* Aurora — issiq oltin tonlar */
+.bg-canvas::after{
+  background:
+    radial-gradient(38% 38% at 18% 28%, rgba(212, 175, 55, 0.18), transparent 62%),
+    radial-gradient(34% 34% at 82% 18%, rgba(184, 115, 51, 0.16), transparent 60%),
+    radial-gradient(42% 42% at 62% 82%, rgba(242, 217, 141, 0.10), transparent 62%) !important;
+}
+.grid-ov{ background-image:
+  linear-gradient(rgba(212, 175, 55, 0.028) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(212, 175, 55, 0.028) 1px, transparent 1px) !important;
+  background-size: 56px 56px !important;
+}
+#cursor-glow{ background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%) !important; }
+
+/* ── TIPOGRAFIYA — serif yanada nafis ── */
+h2, .brand-name, .hero-name, .nav-logo, .admin-logo,
+.community-header h2, .settings-header h2, .admin-header h2,
+.confirm-title, .modal-box h3{
+  font-family: 'Playfair Display', 'DM Serif Display', Georgia, serif !important;
+  letter-spacing: -0.5px;
+}
+.hero-name{ font-weight: 700 !important; }
+.hero-tag, .section-title, .s-section-title, .modal-section-title,
+.users-section-title, .danger-title{
+  letter-spacing: 3.5px !important;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+}
+
+/* ── OLTIN GRADIENT MATNI ── */
+.hero-name span,
+.brand-name span,
+.nav-logo span,
+.admin-logo span,
+.stat-num, .astat-num,
+.cc-name{
+  background: linear-gradient(120deg,
+              #fbe9a4 0%,
+              var(--gold) 35%,
+              var(--champagne) 55%,
+              var(--gold-deep) 78%,
+              var(--copper) 100%) !important;
+  background-size: 240% 240% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 4px 22px rgba(212, 175, 55, 0.30));
+  animation: goldflow 9s ease infinite;
+}
+@keyframes goldflow{
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ── KARTALAR — deep espresso + oltin rim ── */
+.card, .setup-card, .comm-card, .s-section, .modal-box,
+.confirm-box, .skill-card, .proj-card, .hobby-card,
+.stat-card-s, .astat, .users-table-wrap, .settings-sidebar{
+  background:
+    linear-gradient(180deg, rgba(212, 175, 55, 0.035), transparent 40%),
+    rgba(18, 16, 14, 0.75) !important;
+  border: 1px solid rgba(212, 175, 55, 0.14) !important;
+  box-shadow: var(--lux-shadow-md);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+.card{
+  border-radius: 24px !important;
+  box-shadow: var(--lux-shadow-lg);
+  padding: 48px 42px !important;
+}
+.card:hover{ box-shadow: var(--lux-shadow-lg), var(--lux-glow); transform: translateY(-2px); }
+
+/* Login/register kartasi ustidagi oltin halo */
+.card::after{
+  background: linear-gradient(135deg,
+              rgba(212, 175, 55, 0.55),
+              transparent 40%,
+              rgba(184, 115, 51, 0.45)) !important;
+}
+
+/* Skill/proj/hobby kartalar — nafis hover */
+.skill-card:hover, .proj-card:hover, .hobby-card:hover,
+.stat-card-s:hover, .astat:hover{
+  border-color: rgba(212, 175, 55, 0.35) !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6),
+              0 0 0 1px rgba(212, 175, 55, 0.22),
+              0 0 24px rgba(212, 175, 55, 0.12) !important;
+}
+.proj-card::before, .comm-card::before{
+  background: linear-gradient(90deg,
+              transparent, var(--gold),
+              var(--champagne), var(--copper),
+              transparent) !important;
+  height: 1px !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+}
+
+/* Kartalar ichidagi radial glow — oltin */
+.skill-card::before{
+  background: radial-gradient(circle at 50% 0%,
+              rgba(212, 175, 55, 0.10), transparent 70%) !important;
+}
+.hobby-card::before{
+  background: radial-gradient(circle at 50% 100%,
+              rgba(184, 115, 51, 0.10), transparent 70%) !important;
+}
+.proj-card::after{
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+              rgba(212, 175, 55, 0.08), transparent 60%) !important;
+}
+
+/* ── BRAND ikonasi — oltin ── */
+.brand-icon,
+.cc-avatar, .avatar-circle, .u-avatar{
+  background: linear-gradient(135deg,
+              var(--champagne),
+              var(--gold),
+              var(--gold-deep),
+              var(--copper)) !important;
+  color: #1a1204 !important;
+  box-shadow:
+    0 8px 24px rgba(212, 175, 55, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ── TUGMALAR — oltin metallik ── */
+.btn, .generate-btn, .s-save-btn{
+  background: linear-gradient(135deg,
+              var(--champagne) 0%,
+              var(--gold) 35%,
+              var(--gold-deep) 65%,
+              var(--copper) 100%) !important;
+  background-size: 200% 200% !important;
+  color: #1a1204 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 8px 24px rgba(212, 175, 55, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.20) !important;
+  transition: background-position .5s ease, transform .2s, box-shadow .3s !important;
+}
+.btn:hover, .generate-btn:hover, .s-save-btn:hover{
+  background-position: 100% 100% !important;
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 14px 36px rgba(212, 175, 55, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22) !important;
+}
+.btn .ring{ border-top-color: #1a1204 !important; }
+
+/* Generate-btn — nafis oltin pulsatsiya */
+.generate-btn{ animation: goldPulse 3.6s ease-in-out infinite; }
+@keyframes goldPulse{
+  0%, 100% { box-shadow: 0 10px 30px rgba(212, 175, 55, 0.30),
+                         inset 0 1px 0 rgba(255,255,255,0.35); }
+  50%      { box-shadow: 0 18px 48px rgba(212, 175, 55, 0.55),
+                         inset 0 1px 0 rgba(255,255,255,0.5); }
+}
+
+/* ── FORM elementlari ── */
+input[type=text], input[type=email], input[type=password],
+input[type=tel], textarea, .s-input, .comm-search,
+.search-bar, .phone-code, select, .s-select{
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(212, 175, 55, 0.14) !important;
+  color: var(--text) !important;
+  transition: border-color .25s, box-shadow .25s, background .25s !important;
+}
+input:focus, textarea:focus, .s-input:focus, .comm-search:focus,
+.search-bar:focus, .phone-code:focus{
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14),
+              0 0 20px rgba(212, 175, 55, 0.10) !important;
+  background: rgba(212, 175, 55, 0.03) !important;
+}
+input::placeholder, textarea::placeholder{ color: #6b6353 !important; }
+
+/* Teglar */
+.tag-btn.sel, .sf-btn.on, .ptag, .cc-skill, .skill-pill{
+  background: rgba(212, 175, 55, 0.08) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  color: var(--gold-soft) !important;
+}
+.tag-btn.sel, .sf-btn.on{
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22) !important;
+}
+.tag-btn:hover{
+  border-color: rgba(212, 175, 55, 0.32) !important;
+  color: var(--gold-soft) !important;
+  background: rgba(212, 175, 55, 0.04) !important;
+}
+
+/* ── NAVIGATSIYA ── */
+.nav, .admin-nav{
+  background: rgba(8, 6, 10, 0.85) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.10) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+.nav-link.active{
+  background: rgba(212, 175, 55, 0.08) !important;
+  border-color: rgba(212, 175, 55, 0.25) !important;
+  color: var(--gold-soft) !important;
+}
+.nav-link.active::after{
+  background: linear-gradient(90deg,
+              transparent, var(--gold),
+              var(--champagne), var(--gold), transparent) !important;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+  height: 1px !important;
+}
+.nav-badge{
+  background: linear-gradient(135deg,
+              rgba(212, 175, 55, 0.15),
+              rgba(184, 115, 51, 0.10)) !important;
+  color: var(--gold-soft) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+}
+
+/* ── SECTION TITLE — oltin razmetka ── */
+.section-title, .s-section-title, .modal-section-title{
+  color: var(--gold-soft) !important;
+}
+.section-title::after{
+  background: linear-gradient(90deg,
+              var(--gold), var(--champagne), transparent) !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.55) !important;
+  width: 60px !important;
+  height: 2px !important;
+}
+
+/* Section title chizig'i (::after — flex fallback) */
+.section-title{ border-bottom: none; }
+
+/* ── SKILL BAR — oltin shimmer ── */
+.s-fill{
+  background: linear-gradient(90deg,
+              var(--gold-deep), var(--gold),
+              var(--champagne), var(--gold)) !important;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.55) !important;
+}
+
+/* ── AI BADGE ── */
+.ai-badge{
+  background: linear-gradient(135deg,
+              rgba(212, 175, 55, 0.12),
+              rgba(184, 115, 51, 0.06)) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  color: var(--gold-soft) !important;
+}
+@keyframes pulse{
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.25); }
+  50%      { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+}
+
+/* ── HERO STATUS ── */
+.status-badge{
+  background: linear-gradient(135deg,
+              rgba(212, 175, 55, 0.15),
+              rgba(242, 217, 141, 0.06)) !important;
+  color: var(--gold-soft) !important;
+  border: 1px solid rgba(212, 175, 55, 0.30) !important;
+}
+.loc-badge{
+  background: rgba(245, 239, 225, 0.04) !important;
+  color: var(--muted) !important;
+  border: 1px solid rgba(245, 239, 225, 0.10) !important;
+}
+.social-link:hover{
+  background: rgba(212, 175, 55, 0.10) !important;
+  border-color: rgba(212, 175, 55, 0.35) !important;
+  color: var(--gold-soft) !important;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.18) !important;
+}
+.hero-desc{ color: #8a8272 !important; }
+
+/* ── SETTINGS panellar ── */
+.ss-item.active{
+  background: rgba(212, 175, 55, 0.10) !important;
+  border-color: rgba(212, 175, 55, 0.25) !important;
+  color: var(--gold-soft) !important;
+}
+.toggle-wrap input:checked + .toggle-slider{
+  background: linear-gradient(135deg, var(--gold), var(--copper)) !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.40);
+}
+
+/* ── ADMIN TABLE ── */
+.users-table thead{
+  background: linear-gradient(180deg,
+              rgba(212, 175, 55, 0.04), transparent) !important;
+}
+.users-table th{ color: var(--gold-soft) !important; }
+.badge-yes{
+  background: rgba(212, 175, 55, 0.10) !important;
+  color: var(--gold-soft) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+}
+
+/* ── OVERLAY / MODAL ── */
+.overlay-wrap{
+  background: radial-gradient(ellipse at center,
+              rgba(8, 6, 10, 0.85) 0%,
+              rgba(0, 0, 0, 0.94) 100%) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.modal-box, .confirm-box{
+  border: 1px solid rgba(212, 175, 55, 0.18) !important;
+  box-shadow: var(--lux-shadow-lg), var(--lux-glow) !important;
+}
+.modal-section-title, .modal-key{ color: var(--gold-soft) !important; }
+
+/* ── SCROLL PROGRESS ── */
+#scroll-progress{
+  background: linear-gradient(90deg,
+              var(--gold-deep), var(--gold),
+              var(--champagne), var(--gold), var(--copper)) !important;
+  height: 2px !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+}
+
+/* ── BACK TO TOP — oltin disk ── */
+#back-to-top{
+  background: linear-gradient(135deg,
+              var(--champagne),
+              var(--gold),
+              var(--copper)) !important;
+  color: #1a1204 !important;
+  box-shadow:
+    0 10px 30px rgba(212, 175, 55, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+#back-to-top:hover{
+  box-shadow:
+    0 14px 40px rgba(212, 175, 55, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ── TOAST ── */
+.toast{
+  background: rgba(18, 16, 14, 0.95) !important;
+  border: 1px solid rgba(212, 175, 55, 0.20) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7),
+              0 0 0 1px rgba(212, 175, 55, 0.10) !important;
+}
+.toast.success{
+  border-color: rgba(212, 175, 55, 0.35) !important;
+  color: var(--gold-soft) !important;
+}
+
+/* ── SCROLLBAR — oltin nafis ── */
+*::-webkit-scrollbar{ width: 10px; height: 10px; }
+*::-webkit-scrollbar-track{ background: rgba(8, 6, 10, 0.5); }
+*::-webkit-scrollbar-thumb{
+  background: linear-gradient(180deg,
+              rgba(212, 175, 55, 0.35),
+              rgba(184, 115, 51, 0.35));
+  border-radius: 10px;
+  border: 2px solid rgba(8, 6, 10, 0.8);
+}
+*::-webkit-scrollbar-thumb:hover{
+  background: linear-gradient(180deg,
+              rgba(212, 175, 55, 0.6),
+              rgba(184, 115, 51, 0.55));
+}
+
+/* ── MATNLARNI TOZALASH — oltin muted ── */
+.link-row a{ color: var(--gold-soft) !important; }
+.link-row a:hover{ color: var(--champagne) !important; }
+.brand-name{ color: var(--text) !important; }
+.hero-name{ color: var(--text) !important; }
+
+/* ── TEXT SELECTION ── */
+::selection{
+  background: rgba(212, 175, 55, 0.30);
+  color: #fff;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+/* ── TYPING CURSOR ── */
+.typing-cursor{ background: var(--gold) !important; }
+
+/* ── SEKINROQ, ELEGANT ANIMATSIYALAR ── */
+.card{ animation-duration: 0.9s !important; }
+.brand-icon{ animation: floaty 5s ease-in-out infinite !important; }
+
+/* ── NOZIK OLTIN CHIZIQ (ba'zi border-bottomlarga) ── */
+.modal-sub, .s-row{
+  border-bottom-color: rgba(212, 175, 55, 0.08) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TIL TANLAGICH — chiroyli bayroqli kartalar
+   ═══════════════════════════════════════════════════════════ */
+.lang-picker{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.lang-opt{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(212, 175, 55, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .3s cubic-bezier(.16,1,.3,1);
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+.lang-opt::before{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+              rgba(212, 175, 55, 0.10),
+              transparent 60%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.lang-opt:hover{
+  border-color: rgba(212, 175, 55, 0.40);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(212, 175, 55, 0.14);
+}
+.lang-opt:hover::before{ opacity: 1; }
+.lang-opt.sel{
+  background: linear-gradient(135deg,
+              rgba(212, 175, 55, 0.14),
+              rgba(184, 115, 51, 0.08));
+  border-color: rgba(212, 175, 55, 0.55);
+  color: var(--gold-soft);
+  box-shadow:
+    0 8px 24px rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.lang-flag{
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+}
+.lang-label{
+  flex: 1;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+.lang-check{
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RTL — Arabcha uchun oyna moslashuvi
+   ═══════════════════════════════════════════════════════════ */
+html[dir="rtl"] body{ font-family: 'Cormorant Garamond', 'Playfair Display', 'DM Sans', sans-serif; }
+html[dir="rtl"] .section-title::after{ left: auto; right: 0; }
+html[dir="rtl"] .nav-link.active::after{ left: 16px; right: 16px; }
+html[dir="rtl"] .brand{ flex-direction: row; }
+html[dir="rtl"] .lang-opt{ text-align: right; }
+html[dir="rtl"] .cc-view-btn:hover{ transform: translateX(-2px) !important; }
+html[dir="rtl"] .ss-item:hover{ transform: translateX(-3px) !important; }
+html[dir="rtl"] #back-to-top{ right: auto; left: 32px; }
+/* RTL da telefon kodini LTR qilib qoldirish (raqamlar chappa bo'lmaslik uchun) */
+html[dir="rtl"] .phone-code, html[dir="rtl"] .phone-num{ direction: ltr; text-align: left; }
+html[dir="rtl"] input[type=email], html[dir="rtl"] input[type=tel]{ direction: ltr; text-align: left; }
+@media(max-width:700px){
+  html[dir="rtl"] #back-to-top{ left: 20px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Versiya pill — oltin
+   ═══════════════════════════════════════════════════════════ */
+.version-pill{
+  font-size: 13px;
+  background: rgba(212, 175, 55, 0.10);
+  color: var(--gold-soft);
+  padding: 3px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+html[data-theme="light"] .version-pill{
+  background: rgba(184, 137, 42, 0.12) !important;
+  color: var(--gold-deep) !important;
+  border: 1px solid rgba(184, 137, 42, 0.35) !important;
+}
+
+/* Focus visible — a11y */
+.btn:focus-visible, .generate-btn:focus-visible, .s-save-btn:focus-visible,
+.nav-link:focus-visible, .ss-item:focus-visible,
+.tag-btn:focus-visible, .sf-btn:focus-visible,
+.lang-opt:focus-visible, .theme-opt:focus-visible, .font-opt:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+

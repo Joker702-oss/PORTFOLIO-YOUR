@@ -1,0 +1,692 @@
+/* ═══════════════════════════════════════════════════════════
+   LUXURY LIGHT — fil suyagi / krem + oltin
+   Faqat html[data-theme="light"] ostida faollashadi
+   (theme-luxury.css ustiga qo'shiladi)
+   ═══════════════════════════════════════════════════════════ */
+
+html[data-theme="light"]{
+  /* Fon palitrasi — issiq krem/fil suyagi */
+  --bg:          #f7f2e7;      /* asosiy fon (warm ivory) */
+  --bg-2:        #efe7d3;      /* chuqurroq krem */
+  --card:        #ffffff;      /* karta */
+  --card-2:      #fbf6ea;      /* ikkinchi darajali karta */
+
+  /* Matn */
+  --text:        #1e1808;      /* deep espresso — asosiy matn */
+  --text-2:      #3a2f19;      /* ikkinchi darajali matn */
+  --muted:       #7a6a4d;      /* jimjimador (soft gold-brown) */
+
+  /* Oltin palitrasi (biroz to'yingan — oq fon uchun) */
+  --gold:        #b8892a;      /* asosiy oltin (contrast uchun to'q) */
+  --gold-soft:   #a67818;      /* linklar, urg'u */
+  --gold-deep:   #7d5a10;      /* eng chuqur oltin */
+  --champagne:   #d4a842;
+  --bronze:      #8b5a2b;
+  --copper:      #a0621e;
+  --gold-rgb:    184, 137, 42;
+
+  --accent:      var(--gold);
+  --accent2:     var(--bronze);
+  --accent-rgb:  var(--gold-rgb);
+
+  /* Yorug' rejim uchun border */
+  --border:      rgba(184, 137, 42, 0.18);
+
+  /* Yorug' soyalar */
+  --lux-shadow-sm: 0 4px 14px rgba(122, 90, 26, 0.10);
+  --lux-shadow-md: 0 14px 38px rgba(122, 90, 26, 0.14),
+                   inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --lux-shadow-lg: 0 30px 70px rgba(122, 90, 26, 0.20),
+                   inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --lux-glow:      0 0 0 1px rgba(184, 137, 42, 0.30),
+                   0 20px 55px rgba(184, 137, 42, 0.20);
+}
+
+/* ─────────────────────── BODY / FON ─────────────────────── */
+html[data-theme="light"] body{
+  color: var(--text);
+  background:
+    radial-gradient(1400px 900px at 12% -8%,  rgba(212, 168, 66, 0.18), transparent 60%),
+    radial-gradient(1100px 800px at 108% 112%, rgba(184, 137, 42, 0.12), transparent 55%),
+    radial-gradient(900px  600px at 50% 50%,   rgba(255, 245, 210, 0.35), transparent 65%),
+    linear-gradient(180deg, #faf5ea 0%, #f2e9d4 100%) !important;
+}
+html[data-theme="light"] .blob{ opacity: 0.10 !important; filter: blur(120px) !important; }
+html[data-theme="light"] .b1{ background: #d4a842 !important; }
+html[data-theme="light"] .b2{ background: #b8892a !important; }
+html[data-theme="light"] .b3{ background: #cd7f32 !important; opacity: 0.08 !important; }
+
+/* Aurora — engil oltin */
+html[data-theme="light"] .bg-canvas::after{
+  background:
+    radial-gradient(38% 38% at 18% 28%, rgba(212, 168, 66, 0.15), transparent 62%),
+    radial-gradient(34% 34% at 82% 18%, rgba(184, 137, 42, 0.12), transparent 60%),
+    radial-gradient(42% 42% at 62% 82%, rgba(255, 235, 180, 0.20), transparent 62%) !important;
+  filter: blur(60px) !important;
+}
+html[data-theme="light"] .grid-ov{
+  background-image:
+    linear-gradient(rgba(122, 90, 26, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 90, 26, 0.045) 1px, transparent 1px) !important;
+}
+
+/* Grain nur teksturasi — yorug' rejimda kamaytirilgan */
+html[data-theme="light"] body::after{ opacity: 0.02 !important; mix-blend-mode: multiply !important; }
+
+/* Cursor glow — yumshoq oltin */
+html[data-theme="light"] #cursor-glow{
+  background: radial-gradient(circle, rgba(184, 137, 42, 0.06) 0%, transparent 70%) !important;
+}
+
+/* ─────────────────────── TIPOGRAFIYA ─────────────────────── */
+html[data-theme="light"] h2,
+html[data-theme="light"] .brand-name,
+html[data-theme="light"] .hero-name,
+html[data-theme="light"] .nav-logo,
+html[data-theme="light"] .admin-logo,
+html[data-theme="light"] .community-header h2,
+html[data-theme="light"] .settings-header h2,
+html[data-theme="light"] .admin-header h2,
+html[data-theme="light"] .confirm-title,
+html[data-theme="light"] .modal-box h3,
+html[data-theme="light"] .brand-name,
+html[data-theme="light"] .hero-name,
+html[data-theme="light"] .cc-name,
+html[data-theme="light"] .p-name,
+html[data-theme="light"] .s-name,
+html[data-theme="light"] .h-name,
+html[data-theme="light"] .u-name{
+  color: var(--text) !important;
+}
+
+/* Oltin gradient matn — yorug' fonda ham chiroyli */
+html[data-theme="light"] .hero-name span,
+html[data-theme="light"] .brand-name span,
+html[data-theme="light"] .nav-logo span,
+html[data-theme="light"] .admin-logo span,
+html[data-theme="light"] .stat-num,
+html[data-theme="light"] .astat-num{
+  background: linear-gradient(120deg,
+              #7d5a10 0%,
+              #b8892a 30%,
+              #d4a842 55%,
+              #8b5a2b 80%,
+              #7d5a10 100%) !important;
+  background-size: 240% 240% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 2px 12px rgba(184, 137, 42, 0.28));
+}
+
+/* ─────────────────────── KARTALAR ─────────────────────── */
+html[data-theme="light"] .card,
+html[data-theme="light"] .setup-card,
+html[data-theme="light"] .comm-card,
+html[data-theme="light"] .s-section,
+html[data-theme="light"] .modal-box,
+html[data-theme="light"] .confirm-box,
+html[data-theme="light"] .skill-card,
+html[data-theme="light"] .proj-card,
+html[data-theme="light"] .hobby-card,
+html[data-theme="light"] .stat-card-s,
+html[data-theme="light"] .astat,
+html[data-theme="light"] .users-table-wrap,
+html[data-theme="light"] .settings-sidebar{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 250, 235, 0.65)) !important;
+  border: 1px solid rgba(184, 137, 42, 0.18) !important;
+  box-shadow: var(--lux-shadow-md) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  color: var(--text);
+}
+html[data-theme="light"] .card{
+  box-shadow: var(--lux-shadow-lg) !important;
+}
+html[data-theme="light"] .card:hover{
+  box-shadow: var(--lux-shadow-lg), var(--lux-glow) !important;
+}
+html[data-theme="light"] .skill-card:hover,
+html[data-theme="light"] .proj-card:hover,
+html[data-theme="light"] .hobby-card:hover,
+html[data-theme="light"] .stat-card-s:hover,
+html[data-theme="light"] .astat:hover{
+  border-color: rgba(184, 137, 42, 0.40) !important;
+  box-shadow: 0 20px 45px rgba(122, 90, 26, 0.18),
+              0 0 0 1px rgba(184, 137, 42, 0.30),
+              0 0 22px rgba(184, 137, 42, 0.14) !important;
+}
+
+/* Ichki radial glow — yorug' rejimda yumshoq */
+html[data-theme="light"] .skill-card::before{
+  background: radial-gradient(circle at 50% 0%,
+              rgba(184, 137, 42, 0.10), transparent 70%) !important;
+}
+html[data-theme="light"] .hobby-card::before{
+  background: radial-gradient(circle at 50% 100%,
+              rgba(139, 90, 43, 0.10), transparent 70%) !important;
+}
+html[data-theme="light"] .proj-card::before,
+html[data-theme="light"] .comm-card::before{
+  background: linear-gradient(90deg,
+              transparent, var(--gold),
+              var(--champagne), var(--bronze), transparent) !important;
+  height: 2px !important;
+  box-shadow: 0 0 10px rgba(184, 137, 42, 0.4);
+}
+
+/* ─────────────────────── MATN RANGLARI ─────────────────────── */
+html[data-theme="light"] .hero-desc,
+html[data-theme="light"] .s-desc,
+html[data-theme="light"] .p-desc,
+html[data-theme="light"] .h-desc,
+html[data-theme="light"] .cc-desc,
+html[data-theme="light"] .sub,
+html[data-theme="light"] .community-header p,
+html[data-theme="light"] .settings-header p,
+html[data-theme="light"] .admin-header p,
+html[data-theme="light"] .s-row-desc,
+html[data-theme="light"] .modal-sub,
+html[data-theme="light"] .u-email,
+html[data-theme="light"] .cc-meta,
+html[data-theme="light"] .p-num,
+html[data-theme="light"] .stat-label,
+html[data-theme="light"] .astat-label,
+html[data-theme="light"] .dash-footer{
+  color: var(--muted) !important;
+}
+
+/* Bo'lim sarlavhalari — chuqur oltin */
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .s-section-title,
+html[data-theme="light"] .modal-section-title,
+html[data-theme="light"] .users-section-title,
+html[data-theme="light"] .hero-tag{
+  color: var(--gold-deep) !important;
+}
+html[data-theme="light"] .section-title::after{
+  background: linear-gradient(90deg, var(--gold), var(--champagne), transparent) !important;
+  box-shadow: 0 0 10px rgba(184, 137, 42, 0.4) !important;
+}
+html[data-theme="light"] .section-title::after{ opacity: 0.9; }
+
+/* ─────────────────────── AVATARLAR / BRAND ─────────────────────── */
+html[data-theme="light"] .brand-icon,
+html[data-theme="light"] .cc-avatar,
+html[data-theme="light"] .avatar-circle,
+html[data-theme="light"] .u-avatar{
+  background: linear-gradient(135deg,
+              #f4d97a,
+              #d4a842,
+              #b8892a,
+              #8b5a2b) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  box-shadow:
+    0 8px 24px rgba(184, 137, 42, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ─────────────────────── TUGMALAR ─────────────────────── */
+html[data-theme="light"] .btn,
+html[data-theme="light"] .generate-btn,
+html[data-theme="light"] .s-save-btn{
+  background: linear-gradient(135deg,
+              #f4d97a 0%,
+              #d4a842 35%,
+              #b8892a 65%,
+              #8b5a2b 100%) !important;
+  background-size: 200% 200% !important;
+  color: #2a1d05 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 8px 22px rgba(184, 137, 42, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15) !important;
+}
+html[data-theme="light"] .btn:hover,
+html[data-theme="light"] .generate-btn:hover,
+html[data-theme="light"] .s-save-btn:hover{
+  background-position: 100% 100% !important;
+  box-shadow:
+    0 14px 34px rgba(184, 137, 42, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+html[data-theme="light"] .btn .ring{ border-top-color: #2a1d05 !important; }
+
+/* Generate btn pulse — yorug' */
+html[data-theme="light"] .generate-btn{
+  animation: goldPulseLight 3.6s ease-in-out infinite !important;
+}
+@keyframes goldPulseLight{
+  0%,100% { box-shadow: 0 10px 26px rgba(184, 137, 42, 0.35),
+                        inset 0 1px 0 rgba(255,255,255,0.55); }
+  50%     { box-shadow: 0 18px 45px rgba(184, 137, 42, 0.55),
+                        inset 0 1px 0 rgba(255,255,255,0.7); }
+}
+
+/* ─────────────────────── INPUT / FORM ─────────────────────── */
+html[data-theme="light"] input[type=text],
+html[data-theme="light"] input[type=email],
+html[data-theme="light"] input[type=password],
+html[data-theme="light"] input[type=tel],
+html[data-theme="light"] textarea,
+html[data-theme="light"] .s-input,
+html[data-theme="light"] .comm-search,
+html[data-theme="light"] .search-bar,
+html[data-theme="light"] .phone-code,
+html[data-theme="light"] select,
+html[data-theme="light"] .s-select{
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(184, 137, 42, 0.20) !important;
+  color: var(--text) !important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder{
+  color: #a89478 !important;
+}
+html[data-theme="light"] input:focus,
+html[data-theme="light"] textarea:focus,
+html[data-theme="light"] .s-input:focus,
+html[data-theme="light"] .comm-search:focus,
+html[data-theme="light"] .search-bar:focus,
+html[data-theme="light"] .phone-code:focus{
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(184, 137, 42, 0.14),
+              0 0 18px rgba(184, 137, 42, 0.12) !important;
+  background: rgba(255, 253, 245, 0.95) !important;
+}
+html[data-theme="light"] .phone-code option{
+  background: #ffffff !important;
+  color: var(--text) !important;
+}
+html[data-theme="light"] label.lbl,
+html[data-theme="light"] .q-item label{
+  color: var(--gold-deep) !important;
+}
+
+/* Teglar */
+html[data-theme="light"] .tag-btn{
+  background: rgba(184, 137, 42, 0.05) !important;
+  border: 1px solid rgba(184, 137, 42, 0.18) !important;
+  color: var(--muted) !important;
+}
+html[data-theme="light"] .tag-btn:hover,
+html[data-theme="light"] .tag-btn.sel,
+html[data-theme="light"] .sf-btn.on{
+  background: rgba(184, 137, 42, 0.14) !important;
+  border-color: rgba(184, 137, 42, 0.40) !important;
+  color: var(--gold-deep) !important;
+  box-shadow: 0 6px 16px rgba(184, 137, 42, 0.20) !important;
+}
+html[data-theme="light"] .ptag,
+html[data-theme="light"] .cc-skill,
+html[data-theme="light"] .skill-pill{
+  background: rgba(184, 137, 42, 0.08) !important;
+  border: 1px solid rgba(184, 137, 42, 0.28) !important;
+  color: var(--gold-deep) !important;
+}
+
+/* ─────────────────────── NAVIGATSIYA ─────────────────────── */
+html[data-theme="light"] .nav,
+html[data-theme="light"] .admin-nav{
+  background: rgba(250, 245, 234, 0.85) !important;
+  border-bottom: 1px solid rgba(184, 137, 42, 0.18) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+html[data-theme="light"] .nav-logo,
+html[data-theme="light"] .admin-logo{
+  color: var(--text) !important;
+}
+html[data-theme="light"] .nav-link{
+  color: var(--muted) !important;
+}
+html[data-theme="light"] .nav-link:hover{
+  color: var(--text) !important;
+  border-color: rgba(184, 137, 42, 0.20) !important;
+  background: rgba(184, 137, 42, 0.06) !important;
+}
+html[data-theme="light"] .nav-link.active{
+  background: rgba(184, 137, 42, 0.12) !important;
+  border-color: rgba(184, 137, 42, 0.35) !important;
+  color: var(--gold-deep) !important;
+}
+html[data-theme="light"] .nav-link.active::after{
+  background: linear-gradient(90deg,
+              transparent, var(--gold), var(--champagne), var(--gold), transparent) !important;
+  box-shadow: 0 0 6px rgba(184, 137, 42, 0.5);
+}
+html[data-theme="light"] .nav-badge{
+  background: linear-gradient(135deg,
+              rgba(184, 137, 42, 0.15),
+              rgba(139, 90, 43, 0.10)) !important;
+  color: var(--gold-deep) !important;
+  border: 1px solid rgba(184, 137, 42, 0.30) !important;
+}
+
+/* Admin nav rangi */
+html[data-theme="light"] .admin-nav{
+  border-bottom-color: rgba(139, 90, 43, 0.25) !important;
+}
+
+/* ─────────────────────── DASHBOARD FON ─────────────────────── */
+html[data-theme="light"] #dashPage,
+html[data-theme="light"] #adminPage{
+  background: transparent !important;
+}
+html[data-theme="light"] .port-inner{
+  background: linear-gradient(180deg, #faf5ea 0%, #f2e9d4 100%) !important;
+}
+html[data-theme="light"] .port-close-bar{
+  background: rgba(250, 245, 234, 0.9) !important;
+  border-bottom: 1px solid rgba(184, 137, 42, 0.18) !important;
+}
+
+/* ─────────────────────── SKILL BAR ─────────────────────── */
+html[data-theme="light"] .s-bar{
+  background: rgba(184, 137, 42, 0.10) !important;
+}
+html[data-theme="light"] .s-fill{
+  background: linear-gradient(90deg,
+              #b8892a, #d4a842, #f4d97a, #d4a842) !important;
+  box-shadow: 0 0 12px rgba(184, 137, 42, 0.45) !important;
+}
+
+/* ─────────────────────── AI BADGE / STATUS ─────────────────────── */
+html[data-theme="light"] .ai-badge,
+html[data-theme="light"] .status-badge,
+html[data-theme="light"] .badge-yes{
+  background: linear-gradient(135deg,
+              rgba(184, 137, 42, 0.14),
+              rgba(212, 168, 66, 0.08)) !important;
+  border: 1px solid rgba(184, 137, 42, 0.35) !important;
+  color: var(--gold-deep) !important;
+}
+html[data-theme="light"] .loc-badge{
+  background: rgba(122, 106, 77, 0.08) !important;
+  border: 1px solid rgba(122, 106, 77, 0.18) !important;
+  color: var(--muted) !important;
+}
+html[data-theme="light"] .social-link{
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(184, 137, 42, 0.20) !important;
+  color: var(--text-2) !important;
+}
+html[data-theme="light"] .social-link:hover{
+  background: rgba(184, 137, 42, 0.12) !important;
+  border-color: rgba(184, 137, 42, 0.40) !important;
+  color: var(--gold-deep) !important;
+  box-shadow: 0 6px 16px rgba(184, 137, 42, 0.20) !important;
+}
+html[data-theme="light"] .hero-badges .hero-badge{ font-weight: 600; }
+
+/* ─────────────────────── SETTINGS / TOGGLE ─────────────────────── */
+html[data-theme="light"] .ss-item{
+  color: var(--muted) !important;
+}
+html[data-theme="light"] .ss-item:hover{
+  color: var(--text) !important;
+  background: rgba(184, 137, 42, 0.08) !important;
+}
+html[data-theme="light"] .ss-item.active{
+  background: rgba(184, 137, 42, 0.14) !important;
+  border-color: rgba(184, 137, 42, 0.35) !important;
+  color: var(--gold-deep) !important;
+}
+html[data-theme="light"] .s-row-label{ color: var(--text-2) !important; }
+html[data-theme="light"] .s-row{
+  border-bottom: 1px solid rgba(184, 137, 42, 0.10) !important;
+}
+html[data-theme="light"] .toggle-slider{
+  background: rgba(184, 137, 42, 0.20) !important;
+}
+html[data-theme="light"] .toggle-slider::before{
+  background: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(122, 90, 26, 0.30) !important;
+}
+html[data-theme="light"] .toggle-wrap input:checked + .toggle-slider{
+  background: linear-gradient(135deg, var(--gold), var(--bronze)) !important;
+  box-shadow: 0 0 12px rgba(184, 137, 42, 0.45);
+}
+
+/* Color-picker doiralari — bordera oltin */
+html[data-theme="light"] .theme-opt,
+html[data-theme="light"] .font-opt{
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(184, 137, 42, 0.20) !important;
+  color: var(--text-2) !important;
+}
+html[data-theme="light"] .theme-opt:hover,
+html[data-theme="light"] .font-opt:hover{
+  background: rgba(184, 137, 42, 0.12) !important;
+  border-color: rgba(184, 137, 42, 0.40) !important;
+  color: var(--gold-deep) !important;
+}
+html[data-theme="light"] .theme-opt.sel,
+html[data-theme="light"] .font-opt.sel{
+  background: rgba(184, 137, 42, 0.14) !important;
+  border-color: var(--gold) !important;
+  color: var(--gold-deep) !important;
+}
+
+/* ─────────────────────── ADMIN TABLE ─────────────────────── */
+html[data-theme="light"] .users-table thead{
+  background: linear-gradient(180deg,
+              rgba(184, 137, 42, 0.10), transparent) !important;
+}
+html[data-theme="light"] .users-table th{ color: var(--gold-deep) !important; }
+html[data-theme="light"] .users-table td{
+  color: var(--text-2) !important;
+  border-bottom: 1px solid rgba(184, 137, 42, 0.10) !important;
+}
+html[data-theme="light"] .users-table tbody tr:hover td{
+  background: rgba(184, 137, 42, 0.05) !important;
+}
+html[data-theme="light"] .badge-no{
+  background: rgba(122, 106, 77, 0.08) !important;
+  color: var(--muted) !important;
+  border: 1px solid rgba(122, 106, 77, 0.20) !important;
+}
+html[data-theme="light"] .u-phone{ color: var(--gold-deep) !important; }
+
+/* Admin astat: qizil bloklarni yumshatish */
+html[data-theme="light"] .astat.blocked::before{
+  background: linear-gradient(90deg, #d94848, #a63030) !important;
+}
+html[data-theme="light"] .astat.hasport::before{
+  background: linear-gradient(90deg, var(--gold), var(--bronze)) !important;
+}
+html[data-theme="light"] .astat.total::before{
+  background: linear-gradient(90deg, var(--champagne), var(--gold)) !important;
+}
+html[data-theme="light"] .astat.total .astat-num{
+  background: linear-gradient(120deg, #7d5a10, #b8892a, #d4a842) !important;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent !important;
+}
+html[data-theme="light"] .astat.hasport .astat-num{
+  background: linear-gradient(120deg, #7d5a10, #a0621e, #cd7f32) !important;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent !important;
+}
+html[data-theme="light"] .astat.blocked .astat-num{ color: #b34141 !important; -webkit-text-fill-color: #b34141 !important; }
+
+/* ─────────────────────── OVERLAY / MODAL ─────────────────────── */
+html[data-theme="light"] .overlay-wrap{
+  background: radial-gradient(ellipse at center,
+              rgba(122, 90, 26, 0.28) 0%,
+              rgba(60, 40, 10, 0.55) 100%) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html[data-theme="light"] .port-overlay{
+  background: rgba(250, 245, 234, 0.98) !important;
+}
+html[data-theme="light"] .modal-val{ color: var(--text) !important; }
+html[data-theme="light"] .modal-close,
+html[data-theme="light"] .confirm-cancel{
+  background: rgba(184, 137, 42, 0.08) !important;
+  border: 1px solid rgba(184, 137, 42, 0.22) !important;
+  color: var(--text-2) !important;
+}
+html[data-theme="light"] .modal-close:hover,
+html[data-theme="light"] .confirm-cancel:hover{
+  background: rgba(184, 137, 42, 0.18) !important;
+  color: var(--text) !important;
+}
+
+/* ─────────────────────── SCROLL-PROGRESS / BACK-TO-TOP ─────────────────────── */
+html[data-theme="light"] #scroll-progress{
+  background: linear-gradient(90deg,
+              #7d5a10, #b8892a, #f4d97a, #b8892a, #8b5a2b) !important;
+  box-shadow: 0 0 8px rgba(184, 137, 42, 0.6);
+}
+html[data-theme="light"] #back-to-top{
+  background: linear-gradient(135deg,
+              #f4d97a, #d4a842, #8b5a2b) !important;
+  color: #2a1d05 !important;
+  box-shadow:
+    0 10px 26px rgba(184, 137, 42, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+}
+
+/* ─────────────────────── TOAST ─────────────────────── */
+html[data-theme="light"] .toast{
+  background: rgba(255, 253, 245, 0.98) !important;
+  color: var(--text) !important;
+  border: 1px solid rgba(184, 137, 42, 0.30) !important;
+  box-shadow: 0 20px 50px rgba(122, 90, 26, 0.25),
+              0 0 0 1px rgba(184, 137, 42, 0.10) !important;
+}
+html[data-theme="light"] .toast.success{ color: var(--gold-deep) !important; border-color: rgba(184, 137, 42, 0.45) !important; }
+html[data-theme="light"] .toast.error  { color: #b34141 !important; border-color: rgba(179, 65, 65, 0.45) !important; }
+html[data-theme="light"] .toast.warning{ color: #a06d0f !important; border-color: rgba(212, 168, 66, 0.55) !important; }
+
+/* ─────────────────────── SCROLLBAR ─────────────────────── */
+html[data-theme="light"] *::-webkit-scrollbar-track{
+  background: rgba(255, 245, 220, 0.5) !important;
+}
+html[data-theme="light"] *::-webkit-scrollbar-thumb{
+  background: linear-gradient(180deg,
+              rgba(184, 137, 42, 0.45),
+              rgba(139, 90, 43, 0.45)) !important;
+  border: 2px solid rgba(250, 245, 234, 0.9) !important;
+}
+html[data-theme="light"] *::-webkit-scrollbar-thumb:hover{
+  background: linear-gradient(180deg,
+              rgba(184, 137, 42, 0.70),
+              rgba(139, 90, 43, 0.65)) !important;
+}
+
+/* ─────────────────────── SELECTION / MISC ─────────────────────── */
+html[data-theme="light"] ::selection{
+  background: rgba(184, 137, 42, 0.30);
+  color: var(--text);
+}
+html[data-theme="light"] .typing-cursor{ background: var(--gold) !important; }
+html[data-theme="light"] .link-row{ color: var(--muted) !important; }
+html[data-theme="light"] .link-row a{ color: var(--gold-soft) !important; }
+html[data-theme="light"] .link-row a:hover{ color: var(--gold-deep) !important; }
+html[data-theme="light"] .brand-name,
+html[data-theme="light"] .nav-logo{ color: var(--text) !important; }
+
+/* Card ustidagi halo — yorug' rejim */
+html[data-theme="light"] .card::after{
+  background: linear-gradient(135deg,
+              rgba(212, 168, 66, 0.55),
+              transparent 40%,
+              rgba(139, 90, 43, 0.40)) !important;
+}
+
+/* Community stats matni */
+html[data-theme="light"] .cc-stat{ color: var(--muted) !important; }
+html[data-theme="light"] .cc-stat span{ color: var(--text-2) !important; }
+html[data-theme="light"] .cc-view-btn{
+  background: rgba(184, 137, 42, 0.10) !important;
+  border: 1px solid rgba(184, 137, 42, 0.30) !important;
+  color: var(--gold-deep) !important;
+}
+html[data-theme="light"] .cc-view-btn:hover{
+  background: rgba(184, 137, 42, 0.20) !important;
+}
+html[data-theme="light"] .comm-count{ color: var(--muted) !important; }
+html[data-theme="light"] .comm-count span{ color: var(--gold-deep) !important; }
+
+/* Empty state matni */
+html[data-theme="light"] .comm-empty{ color: var(--muted) !important; }
+html[data-theme="light"] .comm-empty h3{ color: var(--text) !important; }
+html[data-theme="light"] .empty-users{ color: var(--muted) !important; }
+
+/* Danger zone — yorug' rejimda kontrast */
+html[data-theme="light"] .danger-section{
+  background: rgba(220, 90, 90, 0.06) !important;
+  border: 1px solid rgba(220, 90, 90, 0.25) !important;
+}
+html[data-theme="light"] .danger-title{ color: #b34141 !important; }
+html[data-theme="light"] .danger-item{
+  border-bottom: 1px solid rgba(220, 90, 90, 0.12) !important;
+}
+html[data-theme="light"] .d-btn{
+  background: rgba(220, 90, 90, 0.10) !important;
+  border: 1px solid rgba(220, 90, 90, 0.35) !important;
+  color: #b34141 !important;
+}
+html[data-theme="light"] .d-btn:hover{
+  background: rgba(220, 90, 90, 0.22) !important;
+}
+
+/* Confirm-ok tugmalar */
+html[data-theme="light"] .confirm-ok.green{
+  background: rgba(184, 137, 42, 0.14) !important;
+  border: 1px solid rgba(184, 137, 42, 0.40) !important;
+  color: var(--gold-deep) !important;
+}
+html[data-theme="light"] .confirm-ok.red{
+  background: rgba(220, 90, 90, 0.15) !important;
+  color: #b34141 !important;
+  border: 1px solid rgba(220, 90, 90, 0.40) !important;
+}
+
+/* Storage bar / stat-card num */
+html[data-theme="light"] .storage-bar{ background: rgba(184, 137, 42, 0.15) !important; }
+html[data-theme="light"] .storage-fill{
+  background: linear-gradient(90deg, var(--gold), var(--bronze)) !important;
+}
+html[data-theme="light"] .stat-card-s .num{
+  background: linear-gradient(120deg, #7d5a10, #b8892a) !important;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent !important;
+}
+html[data-theme="light"] .stat-card-s .lbl{ color: var(--muted) !important; }
+
+/* Password chip / admin utility klasslari */
+html[data-theme="light"] .pass-chip{
+  background: rgba(184, 137, 42, 0.08) !important;
+  border: 1px solid rgba(184, 137, 42, 0.25) !important;
+  color: var(--text) !important;
+}
+html[data-theme="light"] .dash-mute{ color: var(--muted) !important; }
+
+/* Til tanlagichi — yorug' rejim */
+html[data-theme="light"] .lang-opt{
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(184, 137, 42, 0.22) !important;
+  color: var(--text) !important;
+}
+html[data-theme="light"] .lang-opt:hover{
+  border-color: rgba(184, 137, 42, 0.50) !important;
+  box-shadow: 0 10px 24px rgba(184, 137, 42, 0.16) !important;
+}
+html[data-theme="light"] .lang-opt.sel{
+  background: linear-gradient(135deg,
+              rgba(184, 137, 42, 0.16),
+              rgba(139, 90, 43, 0.10)) !important;
+  border-color: var(--gold) !important;
+  color: var(--gold-deep) !important;
+  box-shadow: 0 8px 22px rgba(184, 137, 42, 0.24) !important;
+}
+html[data-theme="light"] .lang-check{ color: var(--gold-deep) !important; }

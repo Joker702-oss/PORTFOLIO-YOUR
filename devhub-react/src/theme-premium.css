@@ -1,0 +1,157 @@
+/* ═══════════════════════════════════════════════════════════
+   PREMIUM QATLAM — aurora fon, grain, oqib turuvchi gradientlar,
+   shimmer effektlar va nafis mikro-animatsiyalar
+   (theme-modern.css ustiga qo'shiladi)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Jonli AURORA fon ── */
+.bg-canvas::after{
+  content:''; position:absolute; inset:-25%; z-index:-1;
+  background:
+    radial-gradient(38% 38% at 18% 28%, rgba(var(--accent-rgb), 0.20), transparent 62%),
+    radial-gradient(34% 34% at 82% 18%, rgba(59, 130, 246, 0.18), transparent 60%),
+    radial-gradient(42% 42% at 62% 82%, rgba(167, 139, 250, 0.18), transparent 62%);
+  filter: blur(50px);
+  animation: aurora 20s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+  0%   { transform: rotate(0deg)  scale(1);    opacity: .85; }
+  50%  { opacity: 1; }
+  100% { transform: rotate(10deg) scale(1.12); opacity: .9; }
+}
+.blob{ opacity: 0.26; }
+.b1{ animation-duration: 14s; }
+.b2{ animation-duration: 16s; }
+.b3{ animation-duration: 18s; }
+
+/* ── GRAIN / nur teksturasi (premium nozik shovqin) ── */
+body::after{
+  content:''; position:fixed; inset:0; z-index:1; pointer-events:none;
+  opacity: .035; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── HERO — kattaroq, dramatikroq ── */
+.hero{ position: relative; }
+.hero-name{ font-size: clamp(40px, 7vw, 76px) !important; line-height: 1.04 !important; letter-spacing: -1.5px; }
+.hero-name span,
+.brand-name span,
+.nav-logo span,
+.admin-logo span{
+  background: linear-gradient(120deg, var(--accent), #34d399 40%, var(--accent2) 75%, #a78bfa) !important;
+  background-size: 220% 220% !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: flow 7s ease infinite;
+}
+.hero-name span{ filter: drop-shadow(0 6px 30px rgba(var(--accent-rgb), 0.30)); }
+@keyframes flow{
+  0%,100% { background-position: 0% 50%; }
+  50%     { background-position: 100% 50%; }
+}
+.hero-tag{ letter-spacing: 3px; text-transform: uppercase; font-size: 12px; opacity: .85; }
+.hero-desc{ font-size: clamp(15px, 1.8vw, 18px) !important; max-width: 640px; }
+
+/* ── STAT raqamlar — gradient + glow ── */
+.stat-num, .astat-num{
+  background: linear-gradient(120deg, #fff, var(--accent)) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+  filter: drop-shadow(0 2px 16px rgba(var(--accent-rgb), 0.25));
+}
+
+/* ── SKILL bar — animatsiyali shimmer ── */
+.s-bar{ overflow: hidden; border-radius: 20px; }
+.s-fill{
+  background: linear-gradient(90deg, var(--accent), #34d399, var(--accent2)) !important;
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.55);
+  position: relative; overflow: hidden; border-radius: 20px;
+}
+.s-fill::after{
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: translateX(-100%); animation: shimmer 2.6s ease-in-out infinite;
+}
+@keyframes shimmer{ 0%{ transform: translateX(-100%) } 60%,100%{ transform: translateX(220%) } }
+
+/* ── KARTALAR — glossy, kuchli hover ── */
+.skill-card, .proj-card, .hobby-card, .comm-card, .setup-card, .stat-card-s, .astat{
+  transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s, border-color .35s !important;
+}
+.skill-card:hover, .proj-card:hover, .hobby-card:hover{
+  transform: translateY(-6px) scale(1.015) !important;
+}
+.comm-card:hover{ transform: translateY(-7px) scale(1.01) !important; }
+.skill-card::before, .hobby-card::before{ filter: saturate(1.4); }
+
+/* glassdagi nozik yuqori yaltirash chizig'i */
+.card::before, .comm-card .cc-top::after{ }
+.skill-card, .proj-card, .hobby-card, .stat-card-s{
+  background-image: linear-gradient(180deg, rgba(255,255,255,.05), transparent 40%) !important;
+}
+
+/* ── LOGIN/REGISTER kartasi — premium nur ── */
+.card{ position: relative; overflow: visible; }
+.card::after{
+  content:''; position:absolute; inset:-1px; border-radius: inherit; z-index:-1;
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.5), transparent 40%, rgba(59,130,246,0.4));
+  opacity: 0; filter: blur(14px); transition: opacity .4s;
+}
+.card:hover::after{ opacity: .55; }
+
+/* ── BRAND ikonkasi — yumshoq pulsatsiya ── */
+.brand-icon, .admin-logo-icon{
+  box-shadow: 0 6px 22px rgba(var(--accent-rgb), 0.4);
+  animation: floaty 4s ease-in-out infinite;
+}
+@keyframes floaty{ 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-4px) } }
+
+/* ── ASOSIY tugma — tinim glow pulsatsiyasi ── */
+.generate-btn{ animation: glowPulse 3.2s ease-in-out infinite; }
+@keyframes glowPulse{
+  0%,100% { box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.30); }
+  50%     { box-shadow: 0 14px 44px rgba(var(--accent-rgb), 0.55); }
+}
+
+/* ── AI badge — yaltiroq ── */
+.ai-badge{ position: relative; overflow: hidden; }
+.ai-badge::after{
+  content:''; position:absolute; top:0; left:-120%; width:50%; height:100%;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,.5), transparent);
+  transform: skewX(-20deg); animation: sweep 4s ease-in-out infinite;
+}
+@keyframes sweep{ 0%,100%{ left:-120% } 50%{ left:160% } }
+
+/* ── NAV link — pastki gradient indikator ── */
+.nav-link{ position: relative; }
+.nav-link.active::after{
+  content:''; position:absolute; left:16px; right:16px; bottom:-2px; height:2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px;
+}
+
+/* ── Bo'limlar sarlavhasi — gradient pastki chiziq ── */
+.section-title{ position: relative; display: inline-block; }
+.section-title::after{
+  content:''; position:absolute; left:0; bottom:-8px; width:42px; height:3px; border-radius:3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.6);
+}
+
+/* ── Avatar / comm avatar — glow ── */
+.cc-avatar, .avatar-circle, .u-avatar{
+  box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.30);
+}
+
+/* ── Tanlangan teglar — yumshoq glow ── */
+.tag-btn.sel, .sf-btn.on{
+  box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.28);
+}
+
+/* ── Smooth scroll butun sayt bo'ylab ── */
+html{ scroll-behavior: smooth; }
+
+/* ── Harakatni kamaytirish rejimini hurmat qilish ── */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}

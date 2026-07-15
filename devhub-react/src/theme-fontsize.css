@@ -1,0 +1,99 @@
+/* ═══════════════════════════════════════════════════════════
+   FONT-SIZE SCALING — data-fs="small|medium|large"
+   Har bir muhim matn elementining shriftini uch darajaga
+   masshtablaydi. medium = asl o'lchamlar.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── SMALL (≈ 0.85×) ────────────────────────────────── */
+html[data-fs="small"] body                    { font-size: 13px; }
+html[data-fs="small"] h2                      { font-size: 22px; }
+html[data-fs="small"] .brand-name             { font-size: 18px; }
+html[data-fs="small"] .hero-name              { font-size: clamp(30px, 5.5vw, 60px) !important; }
+html[data-fs="small"] .hero-desc              { font-size: 13px !important; }
+html[data-fs="small"] .hero-tag               { font-size: 10px; }
+html[data-fs="small"] .stat-num               { font-size: 34px; }
+html[data-fs="small"] .astat-num              { font-size: 32px; }
+html[data-fs="small"] .nav-logo, html[data-fs="small"] .admin-logo { font-size: 17px; }
+html[data-fs="small"] .nav-link               { font-size: 11px; }
+html[data-fs="small"] .section-title,
+html[data-fs="small"] .s-section-title,
+html[data-fs="small"] .users-section-title    { font-size: 10px; }
+html[data-fs="small"] .s-name                 { font-size: 13px; }
+html[data-fs="small"] .s-desc, html[data-fs="small"] .p-desc,
+html[data-fs="small"] .h-desc, html[data-fs="small"] .cc-desc { font-size: 11px; }
+html[data-fs="small"] .p-name, html[data-fs="small"] .h-name  { font-size: 13px; }
+html[data-fs="small"] .cc-name                { font-size: 14px; }
+html[data-fs="small"] .sub                    { font-size: 12px; }
+html[data-fs="small"] label.lbl               { font-size: 10px; }
+html[data-fs="small"] input[type=text],
+html[data-fs="small"] input[type=email],
+html[data-fs="small"] input[type=password],
+html[data-fs="small"] input[type=tel],
+html[data-fs="small"] textarea,
+html[data-fs="small"] select,
+html[data-fs="small"] .s-input                { font-size: 13px; }
+html[data-fs="small"] .btn,
+html[data-fs="small"] .generate-btn,
+html[data-fs="small"] .s-save-btn             { font-size: 13px; }
+html[data-fs="small"] .setup-header h2        { font-size: 24px; }
+html[data-fs="small"] .community-header h2,
+html[data-fs="small"] .settings-header h2,
+html[data-fs="small"] .admin-header h2        { font-size: 30px; }
+html[data-fs="small"] .s-row-label            { font-size: 13px; }
+html[data-fs="small"] .s-row-desc             { font-size: 11px; }
+html[data-fs="small"] .lang-opt               { font-size: 13px; padding: 10px 14px; }
+html[data-fs="small"] .lang-flag              { font-size: 19px; }
+html[data-fs="small"] .cc-view-btn, html[data-fs="small"] .badge,
+html[data-fs="small"] .ptag, html[data-fs="small"] .cc-skill,
+html[data-fs="small"] .skill-pill             { font-size: 10px; }
+html[data-fs="small"] .modal-box h3           { font-size: 19px; }
+html[data-fs="small"] .modal-row              { font-size: 12px; }
+
+/* ── MEDIUM (asl — o'zgarish yo'q) ─────────────────── */
+html[data-fs="medium"] body                   { font-size: 15px; }
+
+/* ── LARGE (≈ 1.15×) ────────────────────────────────── */
+html[data-fs="large"] body                    { font-size: 17px; }
+html[data-fs="large"] h2                      { font-size: 30px; }
+html[data-fs="large"] .brand-name             { font-size: 24px; }
+html[data-fs="large"] .hero-name              { font-size: clamp(46px, 8vw, 86px) !important; }
+html[data-fs="large"] .hero-desc              { font-size: 18px !important; }
+html[data-fs="large"] .hero-tag               { font-size: 13px; }
+html[data-fs="large"] .stat-num               { font-size: 46px; }
+html[data-fs="large"] .astat-num              { font-size: 44px; }
+html[data-fs="large"] .nav-logo, html[data-fs="large"] .admin-logo { font-size: 23px; }
+html[data-fs="large"] .nav-link               { font-size: 14px; padding: 6px 16px; }
+html[data-fs="large"] .section-title,
+html[data-fs="large"] .s-section-title,
+html[data-fs="large"] .users-section-title    { font-size: 13px; }
+html[data-fs="large"] .s-name                 { font-size: 17px; }
+html[data-fs="large"] .s-desc, html[data-fs="large"] .p-desc,
+html[data-fs="large"] .h-desc, html[data-fs="large"] .cc-desc { font-size: 14px; }
+html[data-fs="large"] .p-name, html[data-fs="large"] .h-name  { font-size: 17px; }
+html[data-fs="large"] .cc-name                { font-size: 18px; }
+html[data-fs="large"] .sub                    { font-size: 15px; }
+html[data-fs="large"] label.lbl               { font-size: 13px; }
+html[data-fs="large"] input[type=text],
+html[data-fs="large"] input[type=email],
+html[data-fs="large"] input[type=password],
+html[data-fs="large"] input[type=tel],
+html[data-fs="large"] textarea,
+html[data-fs="large"] select,
+html[data-fs="large"] .s-input                { font-size: 16px; }
+html[data-fs="large"] .btn,
+html[data-fs="large"] .generate-btn,
+html[data-fs="large"] .s-save-btn             { font-size: 16px; padding: 15px; }
+html[data-fs="large"] .setup-header h2        { font-size: 32px; }
+html[data-fs="large"] .community-header h2,
+html[data-fs="large"] .settings-header h2,
+html[data-fs="large"] .admin-header h2        { font-size: 42px; }
+html[data-fs="large"] .s-row-label            { font-size: 16px; }
+html[data-fs="large"] .s-row-desc             { font-size: 14px; }
+html[data-fs="large"] .lang-opt               { font-size: 16px; padding: 14px 18px; }
+html[data-fs="large"] .lang-flag              { font-size: 25px; }
+html[data-fs="large"] .cc-view-btn, html[data-fs="large"] .badge,
+html[data-fs="large"] .ptag, html[data-fs="large"] .cc-skill,
+html[data-fs="large"] .skill-pill             { font-size: 12px; }
+html[data-fs="large"] .modal-box h3           { font-size: 25px; }
+html[data-fs="large"] .modal-row              { font-size: 15px; }
+html[data-fs="large"] .toast                  { font-size: 15px; padding: 14px 22px; }

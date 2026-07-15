@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} | size %{size_download} bytes | time %{time_total}s\\\\n\" http://localhost:5173/)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(curl -s -o /dev/null -w \"main.jsx: HTTP %{http_code}\\\\n\" \"http://localhost:5173/src/main.jsx\")",
+      "Bash(curl -s -o /dev/null -w \"App.jsx: HTTP %{http_code}\\\\n\" \"http://localhost:5173/src/App.jsx\")",
+      "Bash(curl -s -o /dev/null -w \"theme-luxury.css: HTTP %{http_code}\\\\n\" \"http://localhost:5173/src/theme-luxury.css\")",
+      "Bash(curl -s -o /dev/null -w \"theme-luxury-light.css: HTTP %{http_code}\\\\n\" \"http://localhost:5173/src/theme-luxury-light.css\")",
+      "Bash(curl -s -o /dev/null -w \"Settings.jsx: HTTP %{http_code}\\\\n\" \"http://localhost:5173/src/components/Settings.jsx\")",
+      "PowerShell(Start-Process \"http://localhost:5173/\")",
+      "Bash(curl -s \"http://localhost:5173/src/lib/helpers.js\")",
+      "Bash(curl -s -o /dev/null -w \"app: HTTP %{http_code}\\\\n\" \"http://localhost:5173/\")",
+      "Bash(curl -s -o /dev/null -w \"i18n.js: HTTP %{http_code}\\\\n\" \"http://localhost:5173/src/lib/i18n.js\")",
+      "Bash(curl -s -o /dev/null -w \"app: %{http_code}\\\\n\"  \"http://localhost:5173/\")",
+      "Bash(curl -s -o /dev/null -w \"i18n: %{http_code}\\\\n\" \"http://localhost:5173/src/lib/i18n.js\")",
+      "Bash(curl -s -o /dev/null -w \"helpers: %{http_code}\\\\n\" \"http://localhost:5173/src/lib/helpers.js\")",
+      "Bash(curl -s -o /dev/null -w \"fontsize.css: %{http_code}\\\\n\" \"http://localhost:5173/src/theme-fontsize.css\")"
+    ]
+  }
+}
