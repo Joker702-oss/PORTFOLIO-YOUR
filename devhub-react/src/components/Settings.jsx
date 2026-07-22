@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useApp } from '../AppContext.jsx'
 import { getUsers, saveUsers, lsDel } from '../lib/storage.js'
-import { applyAccent, applyFontSize, applyTheme, applyLanguage, pwStrength } from '../lib/helpers.js'
+import { applyAccent, applyFontSize, applyTheme, applyLanguage, pwStrength, formatFullPhone, validatePhone } from '../lib/helpers.js'
 import { LANGUAGES } from '../lib/i18n.js'
 
 const ACCENTS = [
@@ -65,14 +65,17 @@ export default function Settings(){
 
   const saveProfil = () => {
     if(!name.trim()){ showToast(t('toast.nameEmpty'),'error'); return }
+    if(!validatePhone(phone)){ showToast(t('reg.errPhone'),'error'); return }
+    const cleanPhone = formatFullPhone(phone)
+    setPhone(cleanPhone)
     const us = getUsers()
     if(us[currentUser.email]){
       us[currentUser.email].name = name.trim()
       us[currentUser.email].sur = sur.trim()
-      us[currentUser.email].phone = phone.trim()
+      us[currentUser.email].phone = cleanPhone
       saveUsers(us)
     }
-    const updated = {...currentUser, name:name.trim(), sur:sur.trim(), phone:phone.trim()}
+    const updated = {...currentUser, name:name.trim(), sur:sur.trim(), phone:cleanPhone}
     if(updated.portfolio){
       updated.portfolio = {...updated.portfolio, _userName:name.trim()}
       if(us[currentUser.email]){ us[currentUser.email].portfolio = updated.portfolio; saveUsers(us) }
@@ -173,7 +176,11 @@ export default function Settings(){
               </div>
               <div className="s-row">
                 <div className="s-row-info"><div className="s-row-label">{t('reg.phone')}</div><div className="s-row-desc">{t('set.profile.phoneDesc')}</div></div>
-                <input className="s-input" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+998 90 123 45 67" style={{width:190}} />
+                <input className="s-input" type="tel" inputMode="tel" maxLength={24}
+                       value={phone}
+                       onChange={e=>setPhone(e.target.value.replace(/[^\d\s+()-]/g, ''))}
+                       onBlur={()=>setPhone(formatFullPhone(phone))}
+                       placeholder="+998 90 123 45 67" style={{width:190}} />
               </div>
             </div>
             <div className="s-section">

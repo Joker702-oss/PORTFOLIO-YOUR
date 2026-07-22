@@ -17,20 +17,23 @@ function TagGroup({ options, selected, onToggle }){
   )
 }
 
+const EMPTY_FORM = {
+  about:'', exp:'', goal:'', location:'', status:'open',
+  github:'', linkedin:'', telegram:'', website:'',
+  skills:[], otherSkills:'', projCount:'8', projDesc:'',
+  hobbies:[], hobbyDetail:'',
+}
+
 export default function SetupPage(){
-  const { currentUser, setCurrentUser, navigate, setJustGenerated, t } = useApp()
-  const [f, setF] = useState({
-    about:'', exp:'', goal:'', location:'', status:'open',
-    github:'', linkedin:'', telegram:'', website:'',
-    skills:[], otherSkills:'', projCount:'8', projDesc:'',
-    hobbies:[], hobbyDetail:'',
-  })
+  const { currentUser, setCurrentUser, navigate, setJustGenerated, showToast, t } = useApp()
+  // "Tahrirlash" bosilganda avvalgi javoblar tiklanadi (portfolio bilan birga saqlanadi)
+  const [f, setF] = useState(() => ({ ...EMPTY_FORM, ...(currentUser?.portfolio?._form || {}) }))
   const set = (k,v) => setF(p => ({...p, [k]:v}))
   const toggle = (key,val) => setF(p => ({...p, [key]: p[key].includes(val) ? p[key].filter(x=>x!==val) : [...p[key], val]}))
 
   const generate = (e) => {
     if(e) ripple(e)
-    if(!f.about.trim()){ alert(t('setup.errAbout')); return }
+    if(!f.about.trim()){ showToast(t('setup.errAbout'),'error'); return }
     const portfolio = generatePortfolioData(f, currentUser?.name)
     const users = getUsers()
     if(currentUser?.email && users[currentUser.email]){

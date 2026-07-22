@@ -15,7 +15,30 @@
       "Bash(curl -s -o /dev/null -w \"app: %{http_code}\\\\n\"  \"http://localhost:5173/\")",
       "Bash(curl -s -o /dev/null -w \"i18n: %{http_code}\\\\n\" \"http://localhost:5173/src/lib/i18n.js\")",
       "Bash(curl -s -o /dev/null -w \"helpers: %{http_code}\\\\n\" \"http://localhost:5173/src/lib/helpers.js\")",
-      "Bash(curl -s -o /dev/null -w \"fontsize.css: %{http_code}\\\\n\" \"http://localhost:5173/src/theme-fontsize.css\")"
+      "Bash(curl -s -o /dev/null -w \"fontsize.css: %{http_code}\\\\n\" \"http://localhost:5173/src/theme-fontsize.css\")",
+      "Bash(curl -s -o /dev/null -w \"app: %{http_code}\\\\n\" \"http://localhost:5173/\")",
+      "Bash(curl -s -o /dev/null -w \"mobile.css: %{http_code}\\\\n\" \"http://localhost:5173/src/theme-mobile.css\")",
+      "Bash(curl -s -o /dev/null -w \"Preview HTTP: %{http_code}\\\\n\" http://localhost:4173/)",
+      "Bash(curl -s -o /dev/null -w \"Assets CSS: %{http_code}\\\\n\" http://localhost:4173/assets/index-2nA2W7bP.css)",
+      "Bash(curl -s -o /dev/null -w \"Nostandart URL \\(/foo/bar\\): %{http_code}\\\\n\" http://localhost:4173/foo/bar)",
+      "Bash(node -e ' *)",
+      "Bash(node scripts/verify-i18n.js)",
+      "Bash(rm -f scripts/verify-i18n.js)",
+      "Bash(rmdir scripts *)",
+      "Bash(pkill -f \"vite preview\")",
+      "Bash(git -C \"C:/Users/User/Desktop/WITH CLAUDE\" status --short)",
+      "Bash(git -C \"C:/Users/User/Desktop/WITH CLAUDE\" diff --stat)",
+      "Bash(git *)",
+      "Bash(node --input-type=module -e ' *)",
+      "Bash(node _check_i18n.mjs)",
+      "Bash(node _check_phone.mjs)",
+      "Bash(curl *)",
+      "Skill(claude-in-chrome)",
+      "Read(//c/Program Files/Google/Chrome/Application/**)",
+      "Read(//c/Program Files \\\\\\(x86\\\\\\)/Google/Chrome/Application/**)",
+      "Read(//c/Program Files \\\\\\(x86\\\\\\)/Microsoft/Edge/Application/**)",
+      "Bash(node _e2e.mjs)",
+      "Bash(node _diag.mjs)"
     ]
   }
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useApp } from '../AppContext.jsx'
 import { getUsers, saveUsers, getSettings } from '../lib/storage.js'
 import { ADMIN_EMAIL, ADMIN_PASS } from '../lib/constants.js'
@@ -11,15 +11,19 @@ export default function LoginPage(){
   const [pass, setPass] = useState('')
   const [err, setErr] = useState('')
   const [loading, setLoading] = useState(false)
+  const busy = useRef(false)   // Enter bosilishi bilan click bir vaqtda kelsa ham qo'sh yuborishni to'sadi
 
   const showErr = (m) => { setErr(m); setTimeout(()=>setErr(''), 3500) }
 
   const doLogin = (e) => {
+    if(busy.current) return
     if(e) ripple(e)
     const em = email.trim().toLowerCase()
     if(!em || !pass){ showErr(t('login.errEmpty')); return }
+    busy.current = true
     setLoading(true)
     setTimeout(() => {
+      busy.current = false
       setLoading(false)
       if(em === ADMIN_EMAIL && pass === ADMIN_PASS){
         setCurrentUser({name:'Admin', email:ADMIN_EMAIL, isAdmin:true})

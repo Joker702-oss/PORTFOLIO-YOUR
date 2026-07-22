@@ -73,6 +73,15 @@ export default function App(){
   const showConfirm = useCallback((cfg) => setConfirm(cfg), [])
   const closeConfirm = useCallback(() => setConfirm(null), [])
 
+  // Overlay ochiq bo'lsa orqadagi sahifa scroll bo'lmasin (ayniqsa telefonda)
+  const overlayOpen = !!(confirm || portOverlay || adminModal)
+  useEffect(() => {
+    if(!overlayOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [overlayOpen])
+
   // ESC bilan overlaylarni yopish
   useEffect(() => {
     const onKey = e => {
@@ -96,6 +105,7 @@ export default function App(){
     lang, t,
   }
 
+  
   return (
     <AppContext.Provider value={ctx}>
       <div id="scroll-progress" style={{width: progress+'%'}} />

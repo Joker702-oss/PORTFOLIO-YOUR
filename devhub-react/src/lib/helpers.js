@@ -1,11 +1,11 @@
-import { SKILL_ICONS, SKILL_DESCS, HOBBY_ICONS, HOBBY_DESCS } from './constants.js'
+import { SKILL_ICONS, SKILL_DESCS, HOBBY_ICONS, HOBBY_DESCS, PHONE_CODES } from './constants.js'
 
 // ── PHONE ──
 // Xalqaro raqamlarni ham qabul qiladi (E.164 bo'yicha maksimal 15 raqam).
-// Uzbek uslubi (2-3-2-2) 9 raqamgacha; keyin 3 lik guruhlarga bo'linadi.
-export function formatPhone(value){
-  const digits = String(value || '').replace(/\D/g,'').slice(0, 15)
-  if(!digits) return ''
+
+// Raqamlarni guruhlash: 9 tagacha — O'zbek uslubi (2-3-2-2),
+// undan uzunlari 3 talik guruhlarga bo'linadi.
+function groupDigits(digits){
   const parts = []
   if(digits.length <= 9){
     if(digits.length > 0) parts.push(digits.slice(0, 2))
@@ -13,15 +13,53 @@ export function formatPhone(value){
     if(digits.length > 5) parts.push(digits.slice(5, 7))
     if(digits.length > 7) parts.push(digits.slice(7, 9))
   } else {
-    for(let i = 0; i < digits.length; i += 3){
-      parts.push(digits.slice(i, i + 3))
-    }
+    for(let i = 0; i < digits.length; i += 3) parts.push(digits.slice(i, i + 3))
+    // Oxirida yolg'iz raqam qolmasin: "... 567 8" → "... 5678"
+    if(parts.length > 1 && parts[parts.length-1].length === 1) parts[parts.length-2] += parts.pop()
   }
   return parts.join(' ')
 }
+
+// Foydalanuvchi mamlakat kodini maydonga ham yozib yuborsa yoki milliy "0"
+// bilan boshlasa — uni olib tashlaymiz, aks holda kod ikki marta chiqadi.
+function stripCountryPrefix(digits, dialCode){
+  const cc = String(dialCode || '').replace(/\D/g, '')
+  // Faqat qolgan qism haqiqiy raqam uzunligida (>=7) bo'lsa kesamiz.
+  // Aks holda "99" prefiksli mahalliy raqam ("998123456") noto'g'ri kesilardi.
+  if(cc && digits.startsWith(cc) && digits.length - cc.length >= 7) digits = digits.slice(cc.length)
+  if(digits.length > 7 && digits.startsWith('0')) digits = digits.slice(1)
+  return digits
+}
+
+// Kodsiz qism uchun: formatPhone('+998 90 123 45 67', '+998') → '90 123 45 67'
+export function formatPhone(value, dialCode){
+  const digits = stripCountryPrefix(String(value || '').replace(/\D/g,''), dialCode).slice(0, 15)
+  return digits ? groupDigits(digits) : ''
+}
+
+// To'liq raqam uchun (kod ichida bo'lsa): '+998901234567' → '+998 90 123 45 67'
+export function formatFullPhone(value){
+  const raw = String(value || '').trim()
+  const digits = raw.replace(/\D/g, '')
+  if(!digits) return ''
+  if(raw.startsWith('+')){
+    const cc = PHONE_CODES.map(c => c.v.slice(1))
+      .sort((a, b) => b.length - a.length)          // eng uzun mos kod ustun
+      .find(c => digits.startsWith(c) && digits.length - c.length >= 7)
+    if(cc){
+      // stripCountryPrefix — avvalgi xatolik tufayli ikki marta yozilib qolgan
+      // kodni ham tozalaydi ("+998 998 901 234 567" → "+998 90 123 45 67")
+      const rest = stripCountryPrefix(digits.slice(cc.length), cc).slice(0, 15)
+      return `+${cc} ${groupDigits(rest)}`
+    }
+  }
+  return groupDigits(digits.slice(0, 15))
+}
+
 export function validatePhone(phone){
   if(!phone) return true
-  return phone.replace(/\D/g,'').length >= 7
+  const n = String(phone).replace(/\D/g,'').length
+  return n >= 7 && n <= 15
 }
 
 // ── APPEARANCE ──
@@ -105,6 +143,8 @@ export function generatePortfolioData(form, userName){
 
   return {
     description, stats, skills:builtSkills, projects:builtProjects, hobbies:builtHobbies,
+    // Xom javoblar — "Tahrirlash"da formani qayta to'ldirish uchun
+    _form: {...form, skills:[...form.skills], hobbies:[...form.hobbies]},
     _userName:name, location:form.location.trim(), status:form.status,
     statusLabel: statusLabels[form.status] || '',
     github:form.github.trim(), linkedin:form.linkedin.trim(),

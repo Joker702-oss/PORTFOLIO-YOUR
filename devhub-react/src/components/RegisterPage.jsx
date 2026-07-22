@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useApp } from '../AppContext.jsx'
 import { getUsers, saveUsers } from '../lib/storage.js'
 import { ADMIN_EMAIL, PHONE_CODES } from '../lib/constants.js'
@@ -11,12 +11,14 @@ export default function RegisterPage(){
   const [err, setErr] = useState('')
   const [phoneErr, setPhoneErr] = useState('')
   const [loading, setLoading] = useState(false)
+  const busy = useRef(false)   // qo'sh yuborishni to'sadi (Enter + click bir vaqtda)
   const set = (k,v) => setF(p => ({...p, [k]:v}))
 
   const showErr = (m) => { setErr(m); setTimeout(()=>setErr(''), 3500) }
   const showPhoneErr = (m) => { setPhoneErr(m); setTimeout(()=>setPhoneErr(''), 3500) }
 
   const doRegister = (e) => {
+    if(busy.current) return
     if(e) ripple(e)
     const name = f.name.trim(), sur = f.sur.trim()
     const email = f.email.trim().toLowerCase()
@@ -28,10 +30,12 @@ export default function RegisterPage(){
     if(email === ADMIN_EMAIL){ showErr(t('reg.errTaken')); return }
     const users = getUsers()
     if(users[email]){ showErr(t('reg.errExists')); return }
+    busy.current = true
     setLoading(true)
     setTimeout(() => {
+      busy.current = false
       setLoading(false)
-      const phone = phoneNum ? (f.phoneCode+' '+formatPhone(phoneNum)) : ''
+      const phone = phoneNum ? (f.phoneCode+' '+formatPhone(phoneNum, f.phoneCode)) : ''
       users[email] = {name, sur, pass, phone, portfolio:null, blocked:false, joinedAt:new Date().toISOString(), lastLogin:null}
       saveUsers(users)
       setCurrentUser({name, sur, email, phone, portfolio:null})
@@ -74,7 +78,8 @@ export default function RegisterPage(){
               <input type="tel" className="phone-num" placeholder="90 123 45 67" maxLength={20}
                      inputMode="tel" autoComplete="tel-national"
                      value={f.phone}
-                     onChange={e => set('phone', e.target.value.replace(/[^\d\s+()-]/g, ''))} />
+                     onChange={e => set('phone', e.target.value.replace(/[^\d\s+()-]/g, ''))}
+                     onBlur={() => set('phone', formatPhone(f.phone, f.phoneCode))} />
             </div>
             <div className="phone-hint">{t('reg.phoneHint')}</div>
             <div className={`err ${phoneErr?'show':''}`}>{phoneErr}</div>

@@ -19,8 +19,8 @@ export default function AdminPage(){
   const filtered = list.filter(([email,u])=>{
     if(filter==='blocked' && !u.blocked) return false
     if(!q) return true
-    const skills = (u.portfolio?.skills||[]).map(s=>s.name.toLowerCase()).join(' ')
-    return (u.name+' '+(u.sur||'')).toLowerCase().includes(q) || email.toLowerCase().includes(q) || skills.includes(q)
+    const skills = (u.portfolio?.skills||[]).map(s=>(s.name||'').toLowerCase()).join(' ')
+    return ((u.name||'')+' '+(u.sur||'')).toLowerCase().includes(q) || email.toLowerCase().includes(q) || skills.includes(q)
   })
 
   const logout = () => { lsDel('dh_current'); setCurrentUser(null); navigate('login') }

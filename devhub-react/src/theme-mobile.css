@@ -1,0 +1,440 @@
+/* ═══════════════════════════════════════════════════════════
+   MOBILE — telefonlar va planshetlar uchun to'liq moslashuv
+   Barcha oldingi qatlamlar ustidan yuklanadi.
+   ═══════════════════════════════════════════════════════════ */
+
+/* iOS Safari matn hajmini avtomatik kattalashtirishini o'chirish */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Tap-highlight'ni yumshoq oltinga o'zgartirish */
+html { -webkit-tap-highlight-color: rgba(212, 175, 55, 0.20); }
+
+/* Touch qurilmalar — hover animatsiyalar "yopishib qolmasin" */
+@media (hover: none) and (pointer: coarse) {
+  #cursor-glow { display: none !important; }
+  .skill-card:hover, .proj-card:hover, .hobby-card:hover,
+  .comm-card:hover, .stat-card-s:hover, .astat:hover,
+  .card:hover, .btn:hover, .generate-btn:hover,
+  .s-save-btn:hover, .lang-opt:hover,
+  .brand-icon:hover, .avatar-circle:hover, .cc-avatar:hover,
+  .u-avatar:hover, .social-link:hover, .cc-view-btn:hover,
+  .theme-opt:hover, .font-opt:hover, .color-dot:hover,
+  .nav-link:hover, .ss-item:hover, .btn-edit:hover,
+  .btn-logout:hover, .tag-btn:hover, .sf-btn:hover,
+  .view-btn:hover, .block-btn:hover, .unblock-btn:hover,
+  .del-btn:hover, .filter-btn:hover, .d-btn:hover,
+  .modal-close:hover, .confirm-cancel:hover, .confirm-ok:hover,
+  .cc-skill:hover, .ptag:hover, .skill-pill:hover,
+  .hero-badge:hover, .stat-item:hover {
+    transform: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   < 900px — kichik planshetlar / katta telefonlar
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .settings-layout { grid-template-columns: 1fr !important; }
+  .settings-sidebar {
+    position: static !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px !important;
+    padding: 10px !important;
+  }
+  .ss-item {
+    width: auto !important;
+    flex: 1 1 auto;
+    min-width: 130px;
+    justify-content: center;
+    padding: 9px 14px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   < 700px — TELEFONLAR (asosiy breakpoint)
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 700px) {
+
+  /* ── NAV ── logo, linklar, tugmalar aqlli joylashadi */
+  .nav, .admin-nav {
+    padding: 12px 14px !important;
+    gap: 8px !important;
+  }
+  .nav-links {
+    order: 3;
+    /* flex-basis: 100% — bazadagi `flex:1` (basis 0%) width:100% ni e'tiborsiz
+       qoldirardi; nowrap — havolalar ustunga tarqalmay, gorizontal scroll bo'lsin */
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 12px !important;
+  }
+  .nav-right {
+    gap: 6px !important;
+    margin-left: auto;
+  }
+  .nav-badge { display: none !important; }
+  .admin-badge { font-size: 10px !important; padding: 3px 10px !important; }
+  .btn-sm { padding: 5px 12px !important; font-size: 11px !important; }
+
+  /* ── HERO ── katta shrift kamaytiriladi */
+  .hero {
+    padding: 40px 16px 24px !important;
+  }
+  .hero-name {
+    font-size: clamp(28px, 9vw, 44px) !important;
+    line-height: 1.15 !important;
+  }
+  .hero-desc {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+  .hero-badges, .hero-socials {
+    gap: 6px !important;
+  }
+  .hero-stats {
+    gap: 20px !important;
+  }
+  .stat-num, .astat-num {
+    font-size: 30px !important;
+  }
+  .stat-label { font-size: 11px !important; }
+
+  /* ── SECTION ── padding kamaytiriladi */
+  .section {
+    padding: 0 16px 40px !important;
+  }
+
+  /* ── SAHIFA BODY'LAR ── */
+  .community-body,
+  .settings-body,
+  .admin-body {
+    padding: 24px 14px !important;
+  }
+  .setup-outer {
+    padding: 24px 12px !important;
+  }
+
+  /* ── KARTALAR ── padding kamaytiriladi, radius yumshatiladi */
+  .card {
+    padding: 32px 24px !important;
+    border-radius: 20px !important;
+    max-width: 100% !important;
+  }
+  .setup-card,
+  .s-section,
+  .comm-card {
+    padding: 18px !important;
+    border-radius: 16px !important;
+  }
+  .modal-box, .confirm-box {
+    padding: 22px !important;
+    border-radius: 18px !important;
+  }
+  .skill-card, .proj-card, .hobby-card {
+    padding: 18px !important;
+  }
+  .astat, .stat-card-s {
+    padding: 16px 18px !important;
+  }
+
+  /* ── FORM ROWLAR ── input pastga tushadi, to'liq kenglik */
+  .s-row {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+  }
+  .s-row .s-input,
+  .s-row input,
+  .s-row select {
+    width: 100% !important;
+  }
+  .s-row .s-row-info {
+    width: 100%;
+  }
+  .two-col {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .theme-picker, .font-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px !important;
+    width: 100%;
+  }
+  .color-picker {
+    gap: 10px !important;
+    flex-wrap: wrap;
+  }
+
+  /* ── TIL TANLAGICH ── to'liq kenglik */
+  .lang-picker {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  .lang-opt {
+    padding: 12px 14px !important;
+  }
+
+  /* ── PHONE WRAP ── ustun */
+  .phone-wrap {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .phone-code {
+    min-width: unset !important;
+    width: 100% !important;
+  }
+
+  /* ── TOOLBAR'lar ── ustunda */
+  .admin-toolbar,
+  .community-toolbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .filter-btn { width: 100%; text-align: center; }
+
+  /* ── ADMIN JADVAL ── horizontal scroll */
+  .users-table-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 14px !important;
+  }
+  .users-table {
+    min-width: 720px;
+  }
+  .users-table th, .users-table td {
+    padding: 12px 14px !important;
+    font-size: 12px !important;
+  }
+  .u-cell { gap: 10px !important; }
+  .u-avatar { width: 32px !important; height: 32px !important; font-size: 12px !important; }
+  .action-btns { gap: 5px !important; }
+
+  /* ── GRIDLAR ── bir ustun */
+  .skills-grid,
+  .projects-grid,
+  .hobbies-grid,
+  .comm-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .stats-grid-s {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .admin-stats {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* ── DANGER ITEM ── vertikal */
+  .danger-item {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .d-btn { width: 100%; text-align: center; }
+
+  /* ── MODAL ── kichikroq viewport */
+  .modal-box {
+    max-height: 88vh !important;
+    max-width: 100% !important;
+  }
+  .modal-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+  }
+  .modal-val {
+    text-align: left !important;
+  }
+
+  /* ── SETUP HEADER ── */
+  .setup-header h2 { font-size: 24px !important; }
+  .setup-header p { font-size: 13px !important; }
+
+  /* ── SAHIFA SARLAVHALARI ── */
+  .community-header h2,
+  .settings-header h2,
+  .admin-header h2 {
+    font-size: 28px !important;
+  }
+  .community-header p,
+  .settings-header p,
+  .admin-header p {
+    font-size: 13px !important;
+  }
+
+  /* ── TOAST ── to'liq kenglikda */
+  .toast {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 20px !important;
+    transform: translateY(80px) !important;
+    white-space: normal !important;
+    text-align: center;
+    max-width: none !important;
+  }
+  .toast.show {
+    transform: translateY(0) !important;
+  }
+
+  /* ── BACK TO TOP ── kichikroq */
+  #back-to-top {
+    bottom: 20px !important;
+    right: 20px !important;
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 18px !important;
+  }
+  html[dir="rtl"] #back-to-top {
+    right: auto !important;
+    left: 20px !important;
+  }
+
+  /* ── PORT OVERLAY ── close-bar */
+  .port-close-bar {
+    padding: 12px 16px !important;
+  }
+  .port-close-bar span {
+    font-size: 11px !important;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   < 480px — JUDA TOR EKRAN (iPhone SE, Android mini)
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .card {
+    padding: 26px 18px !important;
+    border-radius: 18px !important;
+  }
+  .brand-name { font-size: 18px !important; }
+  .brand-icon {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 15px !important;
+  }
+  h2 { font-size: 22px !important; }
+  .sub { font-size: 12px !important; }
+  label.lbl { font-size: 10px !important; }
+  input, textarea, select { padding: 10px 12px !important; font-size: 14px !important; }
+  .btn, .generate-btn, .s-save-btn { padding: 12px !important; font-size: 13px !important; }
+
+  .hero { padding: 32px 14px 20px !important; }
+  .hero-name { font-size: clamp(24px, 10vw, 36px) !important; }
+
+  .setup-card { padding: 16px !important; }
+  .community-body, .settings-body, .admin-body {
+    padding: 18px 12px !important;
+  }
+
+  .lang-opt { padding: 11px 14px !important; }
+  .lang-flag { font-size: 20px !important; }
+
+  .nav-link { font-size: 11px !important; padding: 5px 10px !important; }
+  .nav-logo, .admin-logo { font-size: 17px !important; }
+  .nav-right { gap: 4px !important; }
+
+  .modal-box, .confirm-box { padding: 20px !important; }
+  .confirm-title { font-size: 18px !important; }
+  .confirm-msg { font-size: 12px !important; }
+
+  #back-to-top {
+    bottom: 16px !important;
+    right: 16px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Landscape telefonlar (past balandlik)
+   ═══════════════════════════════════════════════════════════ */
+@media (max-height: 600px) and (orientation: landscape) {
+  .card {
+    padding: 24px 32px !important;
+    max-width: 500px !important;
+  }
+  .brand { margin-bottom: 18px !important; }
+  h2 { font-size: 22px !important; margin-bottom: 2px !important; }
+  .sub { margin-bottom: 18px !important; }
+  .field { margin-bottom: 10px !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   iOS SAFE-AREA (notch, home indicator)
+   MUHIM: bu qoidalar faqat telefon o'lchamida qo'llanadi.
+   Aks holda desktopda env(...) = 0 bo'lgani uchun max() kichik
+   mobil qiymatni tanlab, nav/body padding'larini buzadi.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Gorizontal insetlar — landscape'dagi notch uchun barcha kenglikda,
+   lekin desktop bazasi (32px) saqlanadi. !important YO'Q: mobil
+   qoidalar baribir ustun turishi kerak. */
+@supports (padding: env(safe-area-inset-left)) {
+  .nav, .admin-nav {
+    padding-left: max(32px, env(safe-area-inset-left));
+    padding-right: max(32px, env(safe-area-inset-right));
+  }
+}
+
+/* Telefon — mobil baza + insetlar */
+@media (max-width: 700px) {
+  @supports (padding: env(safe-area-inset-top)) {
+    .nav, .admin-nav {
+      padding-left: max(14px, env(safe-area-inset-left)) !important;
+      padding-right: max(14px, env(safe-area-inset-right)) !important;
+      padding-top: max(12px, env(safe-area-inset-top)) !important;
+    }
+    #back-to-top {
+      bottom: max(20px, env(safe-area-inset-bottom)) !important;
+    }
+    .toast {
+      bottom: max(20px, env(safe-area-inset-bottom)) !important;
+    }
+    .setup-outer,
+    .community-body,
+    .settings-body,
+    .admin-body {
+      padding-bottom: max(24px, calc(env(safe-area-inset-bottom) + 24px)) !important;
+    }
+    .center {
+      padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ACCESSIBLE tap targets — touch qurilmalarda kamida 44px
+   ═══════════════════════════════════════════════════════════ */
+@media (hover: none) and (pointer: coarse) {
+  .btn-sm, .nav-link, .tag-btn, .sf-btn, .filter-btn,
+  .view-btn, .block-btn, .unblock-btn, .del-btn,
+  .d-btn, .theme-opt, .color-dot, .font-opt, .lang-opt,
+  .ss-item, .cc-view-btn {
+    min-height: 40px;
+  }
+  .color-dot { min-width: 32px; min-height: 32px; }
+  input, textarea, select, .s-input {
+    min-height: 42px;
+    font-size: 16px !important; /* iOS: 16px+ zoom oldini oladi */
+  }
+}

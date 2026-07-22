@@ -41,15 +41,16 @@ export default function Community(){
   const users = getUsers()
   const list = Object.entries(users).filter(([email,u]) => u.portfolio && !u.blocked && email !== currentUser?.email)
   const allSkillNames = new Set()
-  list.forEach(([,u]) => (u.portfolio?.skills||[]).forEach(s=>allSkillNames.add(s.name)))
+  list.forEach(([,u]) => (u.portfolio?.skills||[]).forEach(s=>{ if(s?.name) allSkillNames.add(s.name) }))
   const topSkills = [...allSkillNames].slice(0,8)
 
   const ql = q.toLowerCase()
   const filtered = list.filter(([,u]) => {
     const p = u.portfolio
-    const skillNames = (p.skills||[]).map(s=>s.name.toLowerCase()).join(' ')
-    const projNames = (p.projects||[]).map(pr=>pr.name.toLowerCase()).join(' ')
-    const matchQ = !ql || (u.name+' '+(u.sur||'')).toLowerCase().includes(ql) || skillNames.includes(ql) || p.description.toLowerCase().includes(ql) || projNames.includes(ql)
+    const skillNames = (p.skills||[]).map(s=>(s.name||'').toLowerCase()).join(' ')
+    const projNames = (p.projects||[]).map(pr=>(pr.name||'').toLowerCase()).join(' ')
+    const desc = (p.description||'').toLowerCase()
+    const matchQ = !ql || ((u.name||'')+' '+(u.sur||'')).toLowerCase().includes(ql) || skillNames.includes(ql) || desc.includes(ql) || projNames.includes(ql)
     const matchSkill = !skillFilter || skillNames.includes(skillFilter.toLowerCase())
     return matchQ && matchSkill
   })

@@ -48,7 +48,9 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(110,231,183,0.1
 
 /* ── PHONE ── */
 .phone-wrap{display:flex;gap:8px}
-.phone-code{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:11px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;cursor:pointer;min-width:100px;transition:border-color 0.2s}
+/* width:auto — umumiy `select{width:100%}` qoidasini bekor qiladi, aks holda
+   select butun qatorni egallab, .phone-num ga ~30px qolardi */
+.phone-code{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:11px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;cursor:pointer;width:auto;flex:0 0 auto;min-width:100px;transition:border-color 0.2s}
 .phone-code:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(110,231,183,0.1)}
 .phone-code option{background:#111827;color:var(--text)}
 .phone-num{flex:1}
